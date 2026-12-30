@@ -1,0 +1,33 @@
+/* Last Rock — page frame. The rink, scoreboard and controls are drawn on the canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #07111f; }
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #dcebf7;
+}
+#stage { position: relative; width: min(1280px, 100vw); }
+#rink {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0a1a2e;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fallback {
+  position: absolute;
+  inset: auto 24px 18px 24px;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  color: #9fc3dd;
+  pointer-events: none;
+}
+body.ready #fallback { display: none; }
