@@ -6,6 +6,7 @@ let master = null;
 let rumbleGain = null;
 let sweepGain = null;
 let muted = false;
+let volume = 0.5;
 
 export function initAudio() {
   if (ctx) {
@@ -16,10 +17,15 @@ export function initAudio() {
   if (!AudioCtor) return;
   ctx = new AudioCtor();
   master = ctx.createGain();
-  master.gain.value = muted ? 0 : 0.5;
+  master.gain.value = muted ? 0 : volume;
   master.connect(ctx.destination);
   rumbleGain = loopedNoise(220, 'lowpass');
   sweepGain = loopedNoise(2600, 'bandpass');
+}
+
+export function setVolume(v) {
+  volume = v;
+  if (master) master.gain.value = muted ? 0 : volume;
 }
 
 function loopedNoise(frequency, type) {
@@ -96,8 +102,25 @@ export function playScore(good) {
   });
 }
 
+export function playWin() {
+  if (!ctx) return;
+  const notes = [523, 659, 784, 1047];
+  notes.forEach((freq, i) => {
+    const t = ctx.currentTime + i * 0.15;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.15, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    osc.connect(gain).connect(master);
+    osc.start(t);
+    osc.stop(t + 0.42);
+  });
+}
+
 export function toggleMute() {
   muted = !muted;
-  if (master) master.gain.value = muted ? 0 : 0.5;
+  if (master) master.gain.value = muted ? 0 : volume;
   return muted;
 }

@@ -88,6 +88,8 @@ function integrate(stone, h, swept) {
   stone.x += stone.vx * h;
   stone.y += stone.vy * h;
   stone.angle += stone.spin * h * (0.55 + speed / 420);
+  // The handle settles as the stone slows — a real stone's rotation eases.
+  stone.spin *= Math.pow(PHYSICS.spinDecay, h);
 
   const last = stone.trail[stone.trail.length - 1];
   if (!last || Math.hypot(stone.x - last.x, stone.y - last.y) > 7) {
